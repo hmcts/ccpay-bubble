@@ -1,6 +1,11 @@
+import { Component } from '@angular/core';
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter, Router } from '@angular/router';
 
 import { NavigationComponent } from './navigation.component';
+
+@Component({ template: '' })
+class TestPageComponent {}
 
 describe('NavigationComponent', () => {
   let component: NavigationComponent;
@@ -11,7 +16,11 @@ describe('NavigationComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ NavigationComponent ]
+      declarations: [ NavigationComponent ],
+      providers: [provideRouter([
+        { path: '', pathMatch: 'full', redirectTo: 'ccd-search' },
+        { path: '**', component: TestPageComponent }
+      ])]
     }).compileComponents();
   }));
 
@@ -30,6 +39,75 @@ describe('NavigationComponent', () => {
   it('should create', () => {
     fixture.detectChanges();
     expect(component).toBeTruthy();
+  });
+
+  describe('active section', () => {
+    beforeEach(() => {
+      component.isBulkscanningEnable = true;
+      fixture.detectChanges();
+    });
+
+    async function navigateTo(url: string) {
+      await TestBed.inject(Router).navigateByUrl(url);
+      fixture.detectChanges();
+    }
+
+    function expectActiveLink(id: string) {
+      const navigation: HTMLElement = fixture.nativeElement;
+      const activeLinks = navigation.querySelectorAll('.govuk-service-navigation__item--active > a');
+      const currentLinks = navigation.querySelectorAll('a[aria-current]');
+
+      expect(Array.from(activeLinks, link => link.id)).toEqual([id]);
+      expect(Array.from(currentLinks)).toEqual(Array.from(activeLinks));
+      expect(currentLinks[0]?.getAttribute('aria-current')).toBe('true');
+      expect(currentLinks[0]?.querySelector('strong.govuk-service-navigation__active-fallback')).toBeTruthy();
+    }
+
+    it('should mark Case Transaction after the root redirect', async () => {
+      await navigateTo('/');
+      expectActiveLink('ccd-search-link');
+    });
+
+    it('should mark Payment history on its search page', async () => {
+      await navigateTo('/payment-history?takePayment=false&servicerequest=false');
+      expectActiveLink('ccd-payment-link');
+    });
+
+    it('should switch the active item from Payment history to Service Requests', async () => {
+      await navigateTo('/payment-history?takePayment=false&servicerequest=false');
+      await navigateTo('/service-requests?takePayment=false&servicerequest=true');
+      expectActiveLink('service-requests-link');
+    });
+
+    it('should mark Reports on the reports page', async () => {
+      await navigateTo('/payment-history/view?view=reports');
+      expectActiveLink('reports-link');
+    });
+
+    it('should mark Case Transaction on a case detail page with takePayment enabled', async () => {
+      await navigateTo('/payment-history/123?view=case-transactions&takePayment=true');
+      expectActiveLink('ccd-search-link');
+    });
+
+    it('should mark Service Requests on a case detail page with servicerequest enabled', async () => {
+      await navigateTo('/payment-history/123?view=case-transactions&servicerequest=true');
+      expectActiveLink('service-requests-link');
+    });
+
+    it('should mark Payment history on a case detail page without either flag', async () => {
+      await navigateTo('/payment-history/123?view=case-transactions');
+      expectActiveLink('ccd-payment-link');
+    });
+
+    it('should clear the active item when navigating to the cookies page', async () => {
+      await navigateTo('/payment-history?takePayment=false&servicerequest=false');
+      expectActiveLink('ccd-payment-link');
+
+      await navigateTo('/cookies');
+      const navigation: HTMLElement = fixture.nativeElement;
+      expect(navigation.querySelectorAll('.govuk-service-navigation__item--active')).toHaveSize(0);
+      expect(navigation.querySelectorAll('a[aria-current]')).toHaveSize(0);
+    });
   });
 
   it('should update Reports when the bulk scanning feature flag changes', () => {
