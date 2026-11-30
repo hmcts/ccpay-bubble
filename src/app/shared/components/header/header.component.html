@@ -13,7 +13,11 @@
         </div>
       </div>
     </div>
-    <time class="app-header__date govuk-!-font-size-19 govuk-!-font-weight-bold"
-      [attr.datetime]="todaysDate | date:'yyyy-MM-dd'">{{ todaysDate | date:'dd MMM yyyy' }}</time>
+    <div class="app-header__details">
+      <time class="app-header__date govuk-!-font-size-19 govuk-!-font-weight-bold"
+        [attr.datetime]="todaysDate | date:'yyyy-MM-dd'">{{ todaysDate | date:'dd MMM yyyy' }}</time>
+      <span class="govuk-!-font-weight-bold" aria-hidden="true">|</span>
+      <a href="/logout" class="govuk-link govuk-link--inverse govuk-link--no-underline govuk-!-font-size-19 govuk-!-font-weight-bold">Logout</a>
+    </div>
   </div>
 </header>

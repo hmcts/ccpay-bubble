@@ -1,3 +1,5 @@
+@use 'govuk-frontend/base' as govuk;
+
 .app-header {
   background-color: var(--govuk-brand-colour);
 }
@@ -39,10 +41,17 @@
 .app-header__service-name:hover {
   border-bottom: 0;
   text-decoration: underline;
+  @include govuk.govuk-link-hover-decoration;
+}
+
+.app-header__details {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-left: auto;
+  color: var(--govuk-inverse-text-colour);
 }
 
 .app-header__date {
-  margin-left: auto;
-  color: var(--govuk-inverse-text-colour);
   white-space: nowrap;
 }

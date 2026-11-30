@@ -31,9 +31,6 @@
               <ng-container *ngTemplateOutlet="navLabel; context: { $implicit: 'Reports', section: 'reports' }"></ng-container>
             </a>
           </li>
-          <li class="govuk-service-navigation__item">
-            <a class="govuk-service-navigation__link" href="/logout">Logout</a>
-          </li>
         </ul>
         <ng-template #navLabel let-label let-section="section">
           <strong *ngIf="activeSection === section; else inactiveLabel" class="govuk-service-navigation__active-fallback">{{ label }}</strong>
