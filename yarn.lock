@@ -4128,9 +4128,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@hmcts/ccpay-web-component@npm:6.5.28-v5":
-  version: 6.5.28-v5
-  resolution: "@hmcts/ccpay-web-component@npm:6.5.28-v5"
+"@hmcts/ccpay-web-component@npm:6.5.28-v6":
+  version: 6.5.28-v6
+  resolution: "@hmcts/ccpay-web-component@npm:6.5.28-v6"
   dependencies:
     exceljs: "npm:^4.4.0"
     file-saver: "npm:^2.0.2"
@@ -4139,7 +4139,7 @@ __metadata:
     "@angular/common": ^20.3.1
     "@angular/core": ~20.3.1
     govuk-frontend: ^6.4.0
-  checksum: 10/21514fe1d8b37dc131139ae1fcac0d4daefb9120b94904eeceb83fe148f0d2e56b651c467d96a150951bd4ce79f05b4df6ef607f0aab15aecf58dc6c5e7e783b
+  checksum: 10/d8fd38003a7568eb143097c1576af40c720be6b15f45a5b5b3438522ab195c3d3ce680e85712836a49881c862715f6f75c5b54a527dd49146d08852f604ed79d
   languageName: node
   linkType: hard
 
@@ -10485,7 +10485,7 @@ __metadata:
     "@babel/runtime": "npm:^7.28.4"
     "@codeceptjs/allure-legacy": "npm:^1.0.2"
     "@codeceptjs/helper": "npm:^1.0.2"
-    "@hmcts/ccpay-web-component": "npm:6.5.28-v5"
+    "@hmcts/ccpay-web-component": "npm:6.5.28-v6"
     "@hmcts/cookie-manager": "npm:^1.0.0"
     "@hmcts/eslint-config": "npm:^1.4.0"
     "@hmcts/nodejs-healthcheck": "npm:^1.8.0"
