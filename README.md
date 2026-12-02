@@ -49,7 +49,7 @@ The fee register search component can be accessed via /fee-search
 
 Please see (https://github.com/hmcts/ccpay-bubble/tree/master/projects/fee-register-search) for more detail.
 
-## Further help - dummy
+## Further help
 
 To get more help on thee Angular CLI use `ng help` or go check out the [Angular CLI README](https://github.com/angular/angular-cli/blob/master/README.md).
 # ccpay-bubble
