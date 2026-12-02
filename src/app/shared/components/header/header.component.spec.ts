@@ -1,8 +1,6 @@
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { HeaderComponent } from './header.component';
-import { NavigationComponent } from '../navigation/navigation.component';
-import { WindowUtil } from 'src/app/services/window-util/window-util';
 
 describe('HeaderComponent', () => {
   let component: HeaderComponent;
@@ -10,8 +8,7 @@ describe('HeaderComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ HeaderComponent, NavigationComponent ],
-      providers: [ WindowUtil ]
+      declarations: [ HeaderComponent ]
     })
     .compileComponents();
   }));
@@ -24,6 +21,17 @@ describe('HeaderComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should show the Logout link to the right of the date and pipe separator', () => {
+    const header: HTMLElement = fixture.nativeElement;
+    const separator = header.querySelector('header time')?.nextElementSibling;
+    const logoutLink = separator?.nextElementSibling;
+
+    expect(separator?.textContent?.trim()).toBe('|');
+    expect(separator?.getAttribute('aria-hidden')).toBe('true');
+    expect(logoutLink?.matches('a[href="/logout"]')).toBeTrue();
+    expect(logoutLink?.textContent?.trim()).toBe('Logout');
   });
 
   afterEach(() => {
