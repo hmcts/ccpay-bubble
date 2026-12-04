@@ -564,7 +564,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@angular/build@npm:20.3.43, @angular/build@npm:^20.0.0, @angular/build@npm:^20.3.43":
+"@angular/build@npm:20.3.43, @angular/build@npm:^20.0.0":
   version: 20.3.43
   resolution: "@angular/build@npm:20.3.43"
   dependencies:
@@ -1574,7 +1574,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/helper-module-transforms@npm:^7.29.16, @babel/helper-module-transforms@npm:^7.29.17":
+"@babel/helper-module-transforms@npm:^7.29.17":
   version: 7.29.17
   resolution: "@babel/helper-module-transforms@npm:7.29.17"
   dependencies:
@@ -1625,7 +1625,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/helper-plugin-utils@npm:^7.29.17, @babel/helper-plugin-utils@npm:^7.29.7":
+"@babel/helper-plugin-utils@npm:^7.29.17":
   version: 7.29.17
   resolution: "@babel/helper-plugin-utils@npm:7.29.17"
   checksum: 10/b36e83bc6d875ba245fba9a9b700fedabe6e4d55bf2c6ba9099c65d4e8c4213094efcc660f5e04197ef7bc126edb8ea3ff298e491194f53a068b6b89f362e4a8
@@ -2391,20 +2391,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/plugin-transform-modules-systemjs@npm:7.29.16":
-  version: 7.29.16
-  resolution: "@babel/plugin-transform-modules-systemjs@npm:7.29.16"
-  dependencies:
-    "@babel/helper-module-transforms": "npm:^7.29.16"
-    "@babel/helper-plugin-utils": "npm:^7.29.7"
-    "@babel/helper-validator-identifier": "npm:^7.29.7"
-    "@babel/traverse": "npm:^7.29.16"
-  peerDependencies:
-    "@babel/core": ^7.0.0-0
-  checksum: 10/58b1f6056f8b66cb33add552d7adb6efb52495c85a9ffd06ae79a531892736abdb69d8ec3301034109f38f35411d34a326eaf37a857ee458265c955ca4d49bb4
-  languageName: node
-  linkType: hard
-
 "@babel/plugin-transform-modules-systemjs@npm:^7.27.1":
   version: 7.29.17
   resolution: "@babel/plugin-transform-modules-systemjs@npm:7.29.17"
@@ -2903,7 +2889,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/traverse@npm:^7.29.16, @babel/traverse@npm:^7.29.17":
+"@babel/traverse@npm:^7.29.17":
   version: 7.29.17
   resolution: "@babel/traverse@npm:7.29.17"
   dependencies:
@@ -9467,7 +9453,6 @@ __metadata:
     "@angular-eslint/schematics": "npm:^20.3.14"
     "@angular-eslint/template-parser": "npm:^20.3.14"
     "@angular/animations": "npm:^20.3.27"
-    "@angular/build": "npm:^20.3.43"
     "@angular/cdk": "npm:^20.2.14"
     "@angular/cli": "npm:^20.3.12"
     "@angular/common": "npm:^20.3.27"
@@ -9482,7 +9467,6 @@ __metadata:
     "@angular/router": "npm:^20.3.14"
     "@babel/eslint-parser": "npm:^7.11.0"
     "@babel/helper-create-class-features-plugin": "npm:^7.21.8"
-    "@babel/plugin-transform-modules-systemjs": "npm:7.29.16"
     "@babel/runtime": "npm:^7.28.4"
     "@codeceptjs/allure-legacy": "npm:^1.0.2"
     "@codeceptjs/helper": "npm:^1.0.2"
