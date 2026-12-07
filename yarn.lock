@@ -197,23 +197,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@angular-devkit/architect@npm:0.2003.43":
+"@angular-devkit/architect@npm:0.2003.43, @angular-devkit/architect@npm:>= 0.2000.0 < 0.2100.0, @angular-devkit/architect@npm:>=0.2000.0 < 0.2100.0":
   version: 0.2003.43
   resolution: "@angular-devkit/architect@npm:0.2003.43"
   dependencies:
     "@angular-devkit/core": "npm:20.3.43"
     rxjs: "npm:7.8.2"
   checksum: 10/2c5cf49618f20eb18f525d2064e7c8c55aca0dfb6df8559b2ecc34766c3149e3616c2607fa88537651dee3a0f871cb344cdaf230322923aeb23d980095f7653c
-  languageName: node
-  linkType: hard
-
-"@angular-devkit/architect@npm:>= 0.2000.0 < 0.2100.0, @angular-devkit/architect@npm:>=0.2000.0 < 0.2100.0":
-  version: 0.2001.6
-  resolution: "@angular-devkit/architect@npm:0.2001.6"
-  dependencies:
-    "@angular-devkit/core": "npm:20.1.6"
-    rxjs: "npm:7.8.2"
-  checksum: 10/b261a07af92096d75132eee28373982772cd8a2d641e8714370b165ae29723e77fcbfb12acb9155c34767d6d3db9100e8242e3c2a6fd2df4dd8fa9eb344aa3a7
   languageName: node
   linkType: hard
 
@@ -342,26 +332,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@angular-devkit/core@npm:20.1.6, @angular-devkit/core@npm:>= 20.0.0 < 21.0.0, @angular-devkit/core@npm:^20.0.0":
-  version: 20.1.6
-  resolution: "@angular-devkit/core@npm:20.1.6"
-  dependencies:
-    ajv: "npm:8.17.1"
-    ajv-formats: "npm:3.0.1"
-    jsonc-parser: "npm:3.3.1"
-    picomatch: "npm:4.0.2"
-    rxjs: "npm:7.8.2"
-    source-map: "npm:0.7.4"
-  peerDependencies:
-    chokidar: ^4.0.0
-  peerDependenciesMeta:
-    chokidar:
-      optional: true
-  checksum: 10/01bcff588f29707abaf2158ac7c59f6e2300af1576dfebdb7697e9f004f30f489af4e68c693d60833efc7f72c8fb0c727e1fbbd2219f3a5e589ece8d49b1be85
-  languageName: node
-  linkType: hard
-
-"@angular-devkit/core@npm:20.3.43":
+"@angular-devkit/core@npm:20.3.43, @angular-devkit/core@npm:>= 20.0.0 < 21.0.0, @angular-devkit/core@npm:^20.0.0":
   version: 20.3.43
   resolution: "@angular-devkit/core@npm:20.3.43"
   dependencies:
@@ -380,7 +351,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@angular-devkit/schematics@npm:20.3.43":
+"@angular-devkit/schematics@npm:20.3.43, @angular-devkit/schematics@npm:>= 20.0.0 < 21.0.0":
   version: 20.3.43
   resolution: "@angular-devkit/schematics@npm:20.3.43"
   dependencies:
@@ -390,19 +361,6 @@ __metadata:
     ora: "npm:8.2.0"
     rxjs: "npm:7.8.2"
   checksum: 10/328616962d0af254158605a1e947060ae479d81165d2d1e2218feac16506b4c3b691b9f0da2244a78ebcf1d675a4962c245eaccad7d057fb2da44415effc2a00
-  languageName: node
-  linkType: hard
-
-"@angular-devkit/schematics@npm:>= 20.0.0 < 21.0.0":
-  version: 20.1.6
-  resolution: "@angular-devkit/schematics@npm:20.1.6"
-  dependencies:
-    "@angular-devkit/core": "npm:20.1.6"
-    jsonc-parser: "npm:3.3.1"
-    magic-string: "npm:0.30.17"
-    ora: "npm:8.2.0"
-    rxjs: "npm:7.8.2"
-  checksum: 10/ffca35fd84b4959c61bc72f7caab4f40321d959990dae906bca080b7014f270f502796de2dad4a029e894f791aa18432960f405611e74c3ec39e0b12dc775b22
   languageName: node
   linkType: hard
 
@@ -7721,18 +7679,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ajv@npm:8.17.1, ajv@npm:^8.0.0, ajv@npm:^8.17.1, ajv@npm:^8.6.3, ajv@npm:^8.9.0":
-  version: 8.17.1
-  resolution: "ajv@npm:8.17.1"
-  dependencies:
-    fast-deep-equal: "npm:^3.1.3"
-    fast-uri: "npm:^3.0.1"
-    json-schema-traverse: "npm:^1.0.0"
-    require-from-string: "npm:^2.0.2"
-  checksum: 10/ee3c62162c953e91986c838f004132b6a253d700f1e51253b99791e2dbfdb39161bc950ebdc2f156f8568035bb5ed8be7bd78289cd9ecbf3381fe8f5b82e3f33
-  languageName: node
-  linkType: hard
-
 "ajv@npm:8.18.0":
   version: 8.18.0
   resolution: "ajv@npm:8.18.0"
@@ -7745,19 +7691,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ajv@npm:^6.12.0, ajv@npm:^6.12.3":
-  version: 6.12.6
-  resolution: "ajv@npm:6.12.6"
-  dependencies:
-    fast-deep-equal: "npm:^3.1.1"
-    fast-json-stable-stringify: "npm:^2.0.0"
-    json-schema-traverse: "npm:^0.4.1"
-    uri-js: "npm:^4.2.2"
-  checksum: 10/48d6ad21138d12eb4d16d878d630079a2bda25a04e745c07846a4ad768319533031e28872a9b3c5790fa1ec41aabdf2abed30a56e5a03ebc2cf92184b8ee306c
-  languageName: node
-  linkType: hard
-
-"ajv@npm:^6.14.0":
+"ajv@npm:^6.12.0, ajv@npm:^6.12.3, ajv@npm:^6.14.0":
   version: 6.15.0
   resolution: "ajv@npm:6.15.0"
   dependencies:
@@ -7769,7 +7703,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ajv@npm:^8.20.0":
+"ajv@npm:^8.0.0, ajv@npm:^8.17.1, ajv@npm:^8.20.0, ajv@npm:^8.6.3, ajv@npm:^8.9.0":
   version: 8.20.0
   resolution: "ajv@npm:8.20.0"
   dependencies:
@@ -13109,9 +13043,9 @@ __metadata:
   linkType: hard
 
 "flatted@npm:^3.2.7, flatted@npm:^3.2.9":
-  version: 3.3.3
-  resolution: "flatted@npm:3.3.3"
-  checksum: 10/8c96c02fbeadcf4e8ffd0fa24983241e27698b0781295622591fc13585e2f226609d95e422bcf2ef044146ffacb6b68b1f20871454eddf75ab3caa6ee5f4a1fe
+  version: 3.6.0
+  resolution: "flatted@npm:3.6.0"
+  checksum: 10/bb7225f079f389fa1b08b0fba1fe69d000c92440b08a30b6ae137cf2fa6974f2d9c1484fa283dcc60bd08350abb43687f16070ff79413146c083600e5ce1ecc7
   languageName: node
   linkType: hard
 
@@ -22350,13 +22284,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"source-map@npm:0.7.4":
-  version: 0.7.4
-  resolution: "source-map@npm:0.7.4"
-  checksum: 10/a0f7c9b797eda93139842fd28648e868a9a03ea0ad0d9fa6602a0c1f17b7fb6a7dcca00c144476cccaeaae5042e99a285723b1a201e844ad67221bf5d428f1dc
-  languageName: node
-  linkType: hard
-
 "source-map@npm:0.7.6, source-map@npm:~0.7.3":
   version: 0.7.6
   resolution: "source-map@npm:0.7.6"
@@ -23663,14 +23590,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"typed-rest-client@npm:~1.7.1":
-  version: 1.7.3
-  resolution: "typed-rest-client@npm:1.7.3"
+"typed-rest-client@npm:1.8.11":
+  version: 1.8.11
+  resolution: "typed-rest-client@npm:1.8.11"
   dependencies:
     qs: "npm:^6.9.1"
     tunnel: "npm:0.0.6"
-    underscore: "npm:1.8.3"
-  checksum: 10/fc0bdfa35a07735c51a4a4eeae1e7e03ad9217741eaea07d1447df3588e9f04909d67f17150035f77a0dfa3765250cbd2238e2794d0fe6929cdccb94e23ea6fb
+    underscore: "npm:^1.12.1"
+  checksum: 10/9c160780f476aa03ad1ce6e7961894d06c17d9b67d94da9fbbcd0c5a5ff741e4a6d85c3b938964b13826d3f20ea36febcd6186b43e361cc62a9960241e0f5a4f
   languageName: node
   linkType: hard
 
