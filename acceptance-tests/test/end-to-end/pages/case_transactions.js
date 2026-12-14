@@ -12,6 +12,7 @@ module.exports = {
     more_details_actions: { xpath: '//*[@class = "govuk-details__summary"]' },
     unallocated_payment_select_option: { xpath: '//ccpay-app-unprocessed-payments//tbody/tr[1]//input' },
     rc_reference: { xpath: '//*[contains(text() , "RC")]' },
+    view_service_request_details: { xpath: '//ccpay-case-transactions/div/main/div/div[2]/table/tbody/tr/td[5]/a' },
     view_details_for_status_paid: { xpath: '//td[contains(.,"Paid")]/following-sibling::td/a[.="Review"][1]' },
     view_details_for_payments: { xpath: '//ccpay-service-request/div[5]/table/tbody/tr/td[1]/a' },
     // Case Transactions Page (Payments Values...)
@@ -449,7 +450,7 @@ module.exports = {
     I.see('Success');
   },
   async validatePaymentDetailsPageForRemission(remissionCode, feeCode, remissionAmount) {
-    I.click(this.locators.view_details_for_status_paid);
+    I.click(this.locators.view_service_request_details);
     I.see(remissionCode);
     I.see(feeCode);
     I.see(`£${remissionAmount}`);
@@ -469,7 +470,7 @@ module.exports = {
   },
 
   async  getReceiptReference() {
-    I.click(this.locators.view_details_for_status_paid);
+    I.click(this.locators.view_service_request_details);
     I.wait(CCPBConstants.fiveSecondWaitTime);
     I.click(this.locators.view_details_for_payments);
     I.wait(CCPBConstants.fiveSecondWaitTime);

@@ -411,7 +411,7 @@ async function createACCDCaseForProbate(isException = false) {
   const password = testConfig.TestProbateCaseWorkerPassword;
   const idamToken = await getIDAMToken(username, password);
   const serviceToken = await getServiceToken();
-  const createToken = await getCREATEEventForProbate();
+  let createToken = await getCREATEEventForProbate(isException);
 
   let createCCDCaseBody;
   let probateCCDCreateCaseRelativeBaseUrl;
