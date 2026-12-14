@@ -328,14 +328,19 @@ async function getUserID(idamToken, username = 'unknown') {
   });
 }
 
-async function getCREATEEventForProbate() {
+async function getCREATEEventForProbate(isException = false) {
   const username = testConfig.TestProbateCaseWorkerUserName;
   const password = testConfig.TestProbateCaseWorkerPassword;
   const idamToken = await getIDAMToken(username, password);
   const userID = await getUserID(idamToken, testConfig.TestProbateCaseWorkerUserName);
   const serviceAuthorizationToken = await getServiceToken();
-  const createTokenCCDEventRelativeBaseUrl = `/caseworkers/${userID}/jurisdictions/PROBATE/case-types/GrantOfRepresentation/event-triggers/createDraft/token`;
-
+  let createTokenCCDEventRelativeBaseUrl;
+  if (isException)
+  {
+    createTokenCCDEventRelativeBaseUrl = `/caseworkers/${userID}/jurisdictions/PROBATE/case-types/PROBATE_ExceptionRecord/event-triggers/createException/token`;
+  } else {
+    createTokenCCDEventRelativeBaseUrl = `/caseworkers/${userID}/jurisdictions/PROBATE/case-types/GrantOfRepresentation/event-triggers/createDraft/token`;
+  }
   const url = `${ccdDataStoreApiUrl}${createTokenCCDEventRelativeBaseUrl}`;
   const headers = {
     Authorization: `Bearer ${idamToken}`,
@@ -370,6 +375,28 @@ async function getCREATEEventForDivorce() {
   return createTokenValue;
 }
 
+async function getCREATEEventForPRL() {
+  const username = testConfig.TestPRLCaseWorkerUserName;
+  const password = testConfig.TestPRLCaseWorkerPassword;
+  const idamToken = await getIDAMToken(username, password);
+  const userID = await getUserID(idamToken, testConfig.TestPRLCaseWorkerUserName);
+  const serviceAuthorizationToken = await getServiceToken();
+  const createTokenCCDEventRelativeBaseUrl = `/caseworkers/${userID}/jurisdictions/PRIVATELAW/case-types/PRLAPPS/event-triggers/testingSupportDummySolicitorCreate/token`;
+
+  const url = `${ccdDataStoreApiUrl}${createTokenCCDEventRelativeBaseUrl}`;
+  const headers = {
+    Authorization: `Bearer ${idamToken}`,
+    ServiceAuthorization: `${serviceAuthorizationToken}`,
+    'Content-Type': 'application/json'
+  };
+  const resp = await makeRequest(url, 'GET', headers);
+
+  console.log(resp);
+  const responsePayload = await resp.json();
+  const createTokenValue = responsePayload.token;
+  return createTokenValue;
+}
+
 async function CaseValidation(flag) {
   console.log(`${flag} case validation`);
 
@@ -379,12 +406,74 @@ async function CaseValidation(flag) {
   return resp.status;
 }
 
-async function createACCDCaseForProbate() {
+async function createACCDCaseForProbate(isException = false) {
   const username = testConfig.TestProbateCaseWorkerUserName;
   const password = testConfig.TestProbateCaseWorkerPassword;
   const idamToken = await getIDAMToken(username, password);
   const serviceToken = await getServiceToken();
   const createToken = await getCREATEEventForProbate();
+
+  let createCCDCaseBody;
+  let probateCCDCreateCaseRelativeBaseUrl;
+
+  if (isException) {
+    probateCCDCreateCaseRelativeBaseUrl = '/case-types/PROBATE_ExceptionRecord/cases';
+    createCCDCaseBody = JSON.stringify({
+      data: {
+        journeyClassification: null,
+        poBox: null,
+        poBoxJurisdiction: null,
+        deliveryDate: null,
+        openingDate: null,
+        scannedDocuments: [],
+        scanOCRData: [],
+        formType: null
+      },
+      event: {
+        id: "createException",
+        summary: "",
+        description: ""
+      },
+      event_token: `${createToken}`,
+      ignore_warning: false,
+      draft_id: null
+    });
+  } else {
+    probateCCDCreateCaseRelativeBaseUrl = '/case-types/GrantOfRepresentation/cases';
+    createCCDCaseBody = JSON.stringify({
+      data: {}, event:
+        {id: 'createDraft', summary: '', description: ''},
+      event_token: `${createToken}`,
+      ignore_warning: false,
+      draft_id: null
+    });
+  }
+
+  const headers = {
+    Authorization: `Bearer ${idamToken}`,
+    ServiceAuthorization: `${serviceToken}`,
+    'Content-Type': 'application/json',
+    experimental: true
+  };
+
+  const probateCaseCreatedResponse = await makeRequest(
+    ccdDataStoreApiUrl + probateCCDCreateCaseRelativeBaseUrl,
+    'POST',
+    headers,
+    createCCDCaseBody
+  );
+
+  const ccdCaseNumberPayload = await probateCaseCreatedResponse.json();
+  console.log(`CCD Case number created for the test: ${ccdCaseNumberPayload.id}`);
+  return ccdCaseNumberPayload.id;
+}
+
+async function createAExceptionCCDCaseForProbate() {
+  const username = testConfig.TestProbateCaseWorkerUserName;
+  const password = testConfig.TestProbateCaseWorkerPassword;
+  const idamToken = await getIDAMToken(username, password);
+  const serviceToken = await getServiceToken();
+  const createToken = await getCREATEEventForProbate(true);
 
   const createCCDCaseBody = JSON.stringify({
     data: {}, event:
@@ -447,6 +536,51 @@ async function createACCDCaseForDivorce() {
   const ccdCaseNumber = ccdCaseNumberPayload.id;
   console.log(`The value of the CCDCaseNumber : ${ccdCaseNumber}`);
   return ccdCaseNumber;
+}
+
+async function createACCDCaseForPRL() {
+  const username = testConfig.TestPRLCaseWorkerUserName;
+  const password = testConfig.TestPRLCaseWorkerPassword;
+  const idamToken = await getIDAMToken(username, password);
+  const serviceToken = await getServiceToken();
+  const createToken = await getCREATEEventForPRL();
+
+  const createCCDCaseBody = JSON.stringify({
+    data: {
+      caseTypeOfApplication: "C100",
+      c100ConfidentialityStatementDisclaimer: [
+        "confidentialityStatementUnderstood"
+      ],
+      applicantCaseName: "Test Case"
+    },
+    event: {
+      id: "testingSupportDummySolicitorCreate",
+      summary: "",
+      description: ""
+    },
+    event_token: `${createToken}`,
+    ignore_warning: false,
+    draft_id: null
+  });
+
+  const prlCCDCreateCaseRelativeBaseUrl = '/case-types/PRLAPPS/cases';
+
+  const headers = {
+    Authorization: `Bearer ${idamToken}`,
+    ServiceAuthorization: `${serviceToken}`,
+    'Content-Type': 'application/json',
+    experimental: true
+  };
+
+  const prlCaseCreatedResponse = await makeRequest(
+    ccdDataStoreApiUrl + prlCCDCreateCaseRelativeBaseUrl,
+    'POST',
+    headers,
+    createCCDCaseBody
+  );
+  const ccdCaseNumberPayload = await prlCaseCreatedResponse.json();
+  console.log(`CCD Case number created for the test: ${ccdCaseNumberPayload.id}`);
+  return ccdCaseNumberPayload.id;
 }
 
 async function rollbackPaymentDateByCCDCaseNumber(ccdCaseNumber) {
@@ -558,7 +692,7 @@ async function createAFailedPBAPayment() {
   return paymentDetails;
 }
 
-async function createAServiceRequest(hmctsorgid, calculatedAmount, feeCode, version, volume, ccdCaseNumber = createACCDCaseForProbate(), callBackUrl = 'http://probate-back-office-aat.service.core-compute-aat.internal/payment/gor-payment-request-update') {
+async function createAServiceRequest(hmctsorgid, calculatedAmount, feeCode, version, volume, ccdCaseNumber, callBackUrl = 'http://probate-back-office-aat.service.core-compute-aat.internal/payment/gor-payment-request-update') {
   const url = paymentBaseUrl + '/service-request';
   const username = testConfig.TestProbateCaseWorkerUserName;
   const password = testConfig.TestProbateCaseWorkerPassword;
@@ -606,6 +740,34 @@ async function createAServiceRequest(hmctsorgid, calculatedAmount, feeCode, vers
   };
   // console.log(`The Payment Details Object${JSON.stringify(paymentDetails)}`);
   return serviceRequestResponseDetails;
+}
+
+async function cancelServiceRequest(serviceRequestReference, isAutoCancel = false) {
+  const url = paymentBaseUrl + `/service-request/${serviceRequestReference}/cancel`;
+  const username = testConfig.TestProbateCaseWorkerUserName;
+  const password = testConfig.TestProbateCaseWorkerPassword;
+  const idamToken = await getIDAMToken(username, password);
+  const serviceToken = await getServiceToken();
+  let response;
+
+  if (isAutoCancel) {
+    const headers = {
+      ServiceAuthorization: `Bearer ${serviceToken}`
+    };
+    response = await makeRequest(url, 'POST', headers);
+  } else {
+    const saveBody = JSON.stringify({
+      reason: 'Cancel SR Test',
+    });
+    const headers = {
+      Authorization: `${idamToken}`,
+      ServiceAuthorization: `Bearer ${serviceToken}`,
+      'Content-Type': 'application/json'
+    };
+    response = await makeRequest(url, 'POST', headers, saveBody);
+  }
+
+  console.log(`The value of the response status code : ${response.status}`);
 }
 
 async function initiateCardPaymentForServiceRequest(amount, serviceRequestReference, returnUrl = 'https://paymentoutcome-web.aat.platform.hmcts.net/payment') {
@@ -1040,8 +1202,6 @@ async function bulkScanRecord(serviceToken, ccdNumber, dcnNumber, siteId, except
     'Content-Type': 'application/json'
   };
 
-  console.log(`What is this CCDCaseNumber ${saveBody.ccd_case_number}`);
-
   const response = await makeRequest(url, 'POST', headers, JSON.stringify(saveBody));
   return response.status;
 }
@@ -1095,8 +1255,7 @@ async function createBulkScanRecords(siteId, amount, paymentMethod, exception, l
   if (responseDcnCode === successResponse) console.log('DCN Created');
   else console.log('CCD Case NOT Created');
 
-  const ccdNumberExceptionRecord = await createACCDCaseForProbate();
-  console.log('***ccdNumberExceptionRecord - ' + ccdNumberExceptionRecord);
+  const ccdNumberExceptionRecord = await createACCDCaseForProbate(exception);
   const responseCcdCode = await bulkScanRecord(serviceToken, ccdNumberExceptionRecord, dcnNumber,
     siteId, exception).catch(error => {
     logger.log(error);
@@ -1489,6 +1648,7 @@ module.exports = {
   createAFailedPBAPayment,
   createACCDCaseForProbate,
   createACCDCaseForDivorce,
+  createACCDCaseForPRL,
   getPaymentReferenceUsingCCDCaseNumber,
   getPaymentDetailsPBA,
   getPaymentReferenceUsingCCDCaseNumberForOverPayments,
@@ -1497,6 +1657,7 @@ module.exports = {
   getPaymentDetailsPBAForChargebackEvent,
   getEmailFromNotifyWithMaxRetries,
   createAServiceRequest,
+  cancelServiceRequest,
   updateRefundStatusByRefundReference,
   updateRefundStatusByApprover,
   createAPBAPaymentForExistingCase,

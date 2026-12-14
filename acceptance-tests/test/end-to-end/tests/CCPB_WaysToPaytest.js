@@ -45,7 +45,7 @@ Scenario('A Service Request Journey for a Case Worker for Ways to Pay @pipeline 
     I.click('Service Requests');
     I.wait(CCPBATConstants.twoSecondWaitTime);
     await miscUtils.multipleSearch(CaseSearch, I, ccdCaseNumber);
-    ServiceRequests.verifyServiceRequestTabPage('Not paid', serviceRequestReference, '', '£612.00', false);
+    ServiceRequests.verifyServiceRequestTabPage('Not paid', serviceRequestReference, '£612.00', false);
     I.wait(CCPBATConstants.twoSecondWaitTime);
     I.click('//a[.=\'Review\']');
     I.wait(CCPBATConstants.twoSecondWaitTime);
@@ -92,8 +92,7 @@ Scenario('A Service Request for a Solicitor For a Successful Payment using a PBA
     I.click('Service Requests');
     I.wait(CCPBATConstants.twoSecondWaitTime);
     await miscUtils.multipleSearch(CaseSearch, I, ccdCaseNumber);
-    ServiceRequests.verifyServiceRequestTabPage('Not paid', serviceRequestReference,
-      'Filing an application for a divorce, nullity or civil partnership dissolution', '£612.00', true);
+    ServiceRequests.verifyServiceRequestTabPage('Not paid', serviceRequestReference, '£612.00', true);
     I.wait(CCPBATConstants.twoSecondWaitTime);
     I.click('//a[.=\'Review\']');
     I.wait(CCPBATConstants.twoSecondWaitTime);
@@ -102,8 +101,7 @@ Scenario('A Service Request for a Solicitor For a Successful Payment using a PBA
     I.click('//a[contains(text(),\'Pay now\')]');
     ServiceRequests.verifyPayFeePage('£612.00', 'PBAFUNC345', 'Test Reference');
     ServiceRequests.verifyConfirmedBanner('Payment successful');
-    ServiceRequests.verifyServiceRequestTabPage('Paid', serviceRequestReference,
-      'Filing an application for a divorce, nullity or civil partnership dissolution', '£612.00', false);
+    ServiceRequests.verifyServiceRequestTabPage('Paid', serviceRequestReference, '£612.00', false);
     I.Logout();
   });
 
@@ -133,8 +131,7 @@ Scenario('A Service Request for a Solicitor For a General Technical Error during
     I.click('Service Requests');
     I.wait(CCPBATConstants.twoSecondWaitTime);
     await miscUtils.multipleSearch(CaseSearch, I, ccdCaseNumber);
-    ServiceRequests.verifyServiceRequestTabPage('Not paid', serviceRequestReference,
-      'Filing an application for a divorce, nullity or civil partnership dissolution', '£612.00', true);
+    ServiceRequests.verifyServiceRequestTabPage('Not paid', serviceRequestReference, '£612.00', true);
     I.wait(CCPBATConstants.twoSecondWaitTime);
     I.click('//a[.=\'Review\']');
     I.wait(CCPBATConstants.twoSecondWaitTime);
@@ -147,9 +144,7 @@ Scenario('A Service Request for a Solicitor For a General Technical Error during
     I.wait(CCPBATConstants.twoSecondWaitTime);
     ServiceRequests.verifyWTPGeneralPBAErrorPage(false);
     I.wait(CCPBATConstants.twoSecondWaitTime);
-    ServiceRequests.verifyServiceRequestTabPage('Not paid', serviceRequestReference,
-      'Filing an application for a divorce, nullity or civil partnership dissolution',
-      '£612.00', true);
+    ServiceRequests.verifyServiceRequestTabPage('Not paid', serviceRequestReference, '£612.00', true);
     I.wait(CCPBATConstants.twoSecondWaitTime);
     I.Logout();
   });
@@ -181,8 +176,7 @@ Scenario('A Service Request for a Solicitor if a PBA Payment amount is over the 
     I.click('Service Requests');
     I.wait(CCPBATConstants.twoSecondWaitTime);
     await miscUtils.multipleSearch(CaseSearch, I, ccdCaseNumber);
-    ServiceRequests.verifyServiceRequestTabPage('Not paid', serviceRequestReference,
-      'Filing an application for a divorce, nullity or civil partnership dissolution', '£35,000.00', true);
+    ServiceRequests.verifyServiceRequestTabPage('Not paid', serviceRequestReference, '£35,000.00', true);
     I.wait(CCPBATConstants.twoSecondWaitTime);
     I.click('//a[.=\'Review\']');
     I.wait(CCPBATConstants.twoSecondWaitTime);
@@ -196,9 +190,7 @@ Scenario('A Service Request for a Solicitor if a PBA Payment amount is over the 
     I.wait(CCPBATConstants.twoSecondWaitTime);
     I.click('//button[contains(text(),\'View Service Request\')]');
     I.wait(CCPBATConstants.twoSecondWaitTime);
-    ServiceRequests.verifyServiceRequestTabPage('Not paid', serviceRequestReference,
-      'Filing an application for a divorce, nullity or civil partnership dissolution',
-      '£35,000.00', true);
+    ServiceRequests.verifyServiceRequestTabPage('Not paid', serviceRequestReference, '£35,000.00', true);
     I.Logout();
   });
 
@@ -229,8 +221,7 @@ Scenario('A Service Request for a Solicitor if an Account is Deleted for PBA Pay
     I.click('Service Requests');
     I.wait(CCPBATConstants.twoSecondWaitTime);
     await miscUtils.multipleSearch(CaseSearch, I, ccdCaseNumber);
-    ServiceRequests.verifyServiceRequestTabPage('Not paid', serviceRequestReference,
-      'Filing an application for a divorce, nullity or civil partnership dissolution', '£612.00', true);
+    ServiceRequests.verifyServiceRequestTabPage('Not paid', serviceRequestReference, '£612.00', true);
     I.wait(CCPBATConstants.twoSecondWaitTime);
     I.click('//a[.=\'Review\']');
     I.wait(CCPBATConstants.twoSecondWaitTime);
@@ -288,9 +279,7 @@ Scenario('A Service Request for a Solicitor if an Account is On hold for PBA Pay
     I.click('Service Requests');
     I.wait(CCPBATConstants.twoSecondWaitTime);
     await miscUtils.multipleSearch(CaseSearch, I, ccdCaseNumber);
-    ServiceRequests.verifyServiceRequestTabPage('Not paid', serviceRequestReference,
-      'Filing an application for a divorce, nullity or civil partnership dissolution',
-      '£612.00', true);
+    ServiceRequests.verifyServiceRequestTabPage('Not paid', serviceRequestReference, '£612.00', true);
     I.wait(CCPBATConstants.twoSecondWaitTime);
     I.click('//a[.=\'Review\']');
     I.wait(CCPBATConstants.twoSecondWaitTime);
@@ -327,9 +316,7 @@ Scenario('A Service Request for a Solicitor if an Account is On hold for PBA Pay
     I.click('Service Requests');
     I.wait(CCPBATConstants.twoSecondWaitTime);
     await miscUtils.multipleSearch(CaseSearch, I, ccdCaseNumber);
-    ServiceRequests.verifyServiceRequestTabPage('Not paid', serviceRequestReference,
-      'Filing an application for a divorce, nullity or civil partnership dissolution',
-      '£612.00', true);
+    ServiceRequests.verifyServiceRequestTabPage('Not paid', serviceRequestReference, '£612.00', true);
     I.wait(CCPBATConstants.twoSecondWaitTime);
     I.Logout();
   });
