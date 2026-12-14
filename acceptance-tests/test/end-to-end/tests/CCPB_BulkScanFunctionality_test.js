@@ -175,7 +175,7 @@ Scenario('Normal ccd case cheque payment partial allocation 2 fees added with a 
   I.wait(CCPBATConstants.tenSecondWaitTime);
   CaseTransaction.checkBulkCaseSuccessPaymentPartiallyPaid(ccdCaseNumberFormatted, 'Case reference', 'Partially paid');
   CaseTransaction.checkIfBulkScanPaymentsAllocated(dcnNumber);
-  await CaseTransaction.validatePaymentDetailsPageForRemission('HWF-A1B-23C', 'FEE0002', remissionAmount);
+  await CaseTransaction.validateServiceRequestDetailsPageForRemission('HWF-A1B-23C', 'FEE0002', remissionAmount);
   I.Logout();
 }).tag('@pipeline @nightly');
 
@@ -451,7 +451,7 @@ Scenario('Fully Paid Fee with Upfront Remission can not have upfront remission r
   CaseTransaction.checkBulkCaseSuccessPayment(ccdCaseNumberFormatted, 'Case reference');
   CaseTransaction.checkIfBulkScanPaymentsAllocated(dcnNumber);
   await CaseTransaction.validateCaseTransactionsDetails(totalAmount, '0', remissionAmount, '0.00', '0.00');
-  await CaseTransaction.validatePaymentDetailsPageForRemission('HWF-A1B-23C', 'FEE0219', remissionAmount);
+  await CaseTransaction.validateServiceRequestDetailsPageForRemission('HWF-A1B-23C', 'FEE0219', remissionAmount);
   I.click('Back');
   I.wait(CCPBATConstants.fiveSecondWaitTime);
   //  remission refund - 100

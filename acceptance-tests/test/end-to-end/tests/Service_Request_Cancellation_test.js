@@ -52,7 +52,7 @@ Scenario('SR cancellation should have the correct calculations on the Case Trans
     I.click('//a[.=\'Back\']');
     await I.Logout();
     I.clearCookie();
-  }).retry(CCPBATConstants.defaultNumberOfRetries).tag('@serial @pipeline @nightly');
+  }).retry(CCPBATConstants.defaultNumberOfRetries).tag('@pipeline @nightly');
 
 Scenario('Auto SR cancellation and other SRs details captured in Service request details page',
   async ({ I, CaseSearch, CaseTransaction, ServiceRequests }) => {
@@ -111,7 +111,7 @@ Scenario('Auto SR cancellation and other SRs details captured in Service request
 
     await I.Logout();
     I.clearCookie();
-  }).retry(CCPBATConstants.defaultNumberOfRetries).tag('@serial @pipeline @nightly');
+  }).retry(CCPBATConstants.defaultNumberOfRetries).tag('@pipeline @nightly');
 
 Scenario('Bulkscan payment should not be allocated to the existing cancelled SR but should be allocated to the new SR with upfront remission and refund created for the payment paid',
   async ({ I, CaseSearch, CaseTransaction, AddFees, FeesSummary, ConfirmAssociation, Remission, InitiateRefunds }) => {
@@ -162,7 +162,10 @@ Scenario('Bulkscan payment should not be allocated to the existing cancelled SR 
     CaseTransaction.checkBulkCaseSuccessPayment(ccdCaseNumberFormatted, 'Case reference');
     CaseTransaction.checkIfBulkScanPaymentsAllocated(dcnNumber);
     await CaseTransaction.validateCaseTransactionsDetails(totalAmount, '0', remissionAmount, '0.00', '0.00');
-    await CaseTransaction.validatePaymentDetailsPageForRemission('HWF-A1B-23C', 'FEE0219', remissionAmount);
+    I.click('//td[contains(.,"Paid")]/following-sibling::td/a[.="Review"][1]');
+    I.see('HWF-A1B-23C');
+    I.see('FEE0219');
+    I.see(`£${remissionAmount}`);
     I.click('Back');
     I.wait(CCPBATConstants.fiveSecondWaitTime);
     // refund - 200
@@ -213,7 +216,7 @@ Scenario('Bulkscan payment should not be allocated to the existing cancelled SR 
 
     await I.Logout();
     I.clearCookie();
-  }).retry(CCPBATConstants.defaultNumberOfRetries).tag('@serial @pipeline @nightly');
+  }).retry(CCPBATConstants.defaultNumberOfRetries).tag('@pipeline @nightly');
 
 Scenario('Remission and Refund calculation for a case remain unaffected after cancelling another SR for the same case',
   async ({ I, CaseSearch, CaseTransaction, AddFees, FeesSummary, ConfirmAssociation, Remission, InitiateRefunds }) => {
@@ -267,7 +270,7 @@ Scenario('Remission and Refund calculation for a case remain unaffected after ca
     await I.refreshPage();
     await CaseTransaction.validateCaseTransactionsDetails(totalAmount, '0', remissionAmount, '0.00', '0.00');
 
-  }).retry(CCPBATConstants.defaultNumberOfRetries).tag('@serial @pipeline @nightly');
+  }).retry(CCPBATConstants.defaultNumberOfRetries).tag('@pipeline @nightly');
 
 
 

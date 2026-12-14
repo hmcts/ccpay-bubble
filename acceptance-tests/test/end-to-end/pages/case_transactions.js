@@ -449,7 +449,7 @@ module.exports = {
     I.see('Not paid');
     I.see('Success');
   },
-  async validatePaymentDetailsPageForRemission(remissionCode, feeCode, remissionAmount) {
+  async validateServiceRequestDetailsPageForRemission(remissionCode, feeCode, remissionAmount) {
     I.click(this.locators.view_service_request_details);
     I.see(remissionCode);
     I.see(feeCode);
