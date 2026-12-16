@@ -46,7 +46,7 @@ The application and both bundled libraries use Angular 22. The bundled libraries
 
 The translation package is pinned to the Angular 22 prerelease `rpx-xui-translation@1.2.20-angular-22-upgrade`.
 
-The published `@hmcts/ccpay-web-component@6.5.28` still declares Angular 20 peer dependencies, so Yarn reports compatibility warnings for that package. The upgraded payment component is available in the sibling `ccpay-web-component` repository; publish that upgrade and update this application's package version when releasing the two repositories together.
+The payment component is pinned to the Angular 22 prerelease `@hmcts/ccpay-web-component@6.6.2-cme-1202-angular-22`.
 
 ## View payment - Web Component
 
