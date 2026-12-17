@@ -16,17 +16,17 @@ Scenario('Partial Remission Refunds Against Fully Paid Amounts for Multiple Serv
 
     const emailAddress = `${stringUtil.getTodayDateAndTimeInString()}refundspaybubbleft1@mailtest.gov.uk`;
 
-    const totalAmount = '1,324.15';
-    const totalRemissionAmount = '704.15';
-    const serviceRequest1feeAmount = '779.15';
-    const serviceRequest1remissionAmount= '259.15';
+    const totalAmount = '740.15'; // 214.15 + 526.00 = 740.15
+    const totalRemissionAmount = '520.15'; // 94.15 + 426.00 = 520.15
+    const serviceRequest1feeAmount = '214.15'; //214.15
+    const serviceRequest1remissionAmount= '94.15'; // 94.15
     const serviceRequest1hwfReference= 'HWF-A1B-23C';
 
-    const serviceRequest2feeAmount = '545.00';
-    const serviceRequest2remissionAmount= '445.00';
+    const serviceRequest2feeAmount = '526.00'; // 526.00
+    const serviceRequest2remissionAmount= '426.00';  // 426.00
     const serviceRequest2hwfReference= 'PA21-123456';
 
-    const paymentDetails1 = await apiUtils.createAPBAPayment(serviceRequest1feeAmount, 'FEE0209', '3', 1);
+    const paymentDetails1 = await apiUtils.createAPBAPayment(serviceRequest1feeAmount, 'FEE0226', '3', 1);
     const ccdCaseNumber = `${paymentDetails1.ccdCaseNumber}`;
     const paymentRCRef1 = `${paymentDetails1.paymentReference}`;
 
@@ -37,13 +37,13 @@ Scenario('Partial Remission Refunds Against Fully Paid Amounts for Multiple Serv
     I.wait(CCPBATConstants.fiveSecondWaitTime);
 
     I.click('Case Transaction');
-    const paymentDetails2 = await apiUtils.createAPBAPaymentForExistingCase(serviceRequest2feeAmount, 'FEE0441', '2', 1, ccdCaseNumber);
+    const paymentDetails2 = await apiUtils.createAPBAPaymentForExistingCase(serviceRequest2feeAmount, 'FEE0219', '8', 1, ccdCaseNumber);
     const paymentRCRef2 = `${paymentDetails2.payments[1].payment_reference}`;
     await miscUtils.multipleSearch(CaseSearch, I, ccdCaseNumber);
     I.wait(CCPBATConstants.tenSecondWaitTime);
     await CaseTransaction.validateCaseTransactionsDetails(totalAmount, '0', '0.00', '0.00', '0.00');
 
-    // 1st service request Remission refund - 779.15 - 259.15
+    // 1st service request Remission refund - 214.15.15 - 94.15
     await I.click('(//*[text()[contains(.,"Review")]])[3]');
     I.wait(CCPBATConstants.fifteenSecondWaitTime);
     if (I.dontSeeElement('Issue refund')) {
@@ -61,7 +61,7 @@ Scenario('Partial Remission Refunds Against Fully Paid Amounts for Multiple Serv
     I.wait(CCPBATConstants.fiveSecondWaitTime);
     InitiateRefunds.verifyProcessRemissionAmountPage(ccdCaseNumber, serviceRequest1remissionAmount);
     I.wait(CCPBATConstants.fiveSecondWaitTime);
-    const checkYourAnswersData = assertionData.checkYourAnswers(paymentRCRef1, serviceRequest1hwfReference, `£${serviceRequest1remissionAmount}`, `£${serviceRequest1feeAmount}`, `£${serviceRequest1feeAmount}`, 'FEE0209', 'FEE0209 - Money Claims - Claim Amount - 10000.01 up to 200000 GBP. FEE AMOUNT = 5% of claim value',
+    const checkYourAnswersData = assertionData.checkYourAnswers(paymentRCRef1, serviceRequest1hwfReference, `£${serviceRequest1remissionAmount}`, `£${serviceRequest1feeAmount}`, `£${serviceRequest1feeAmount}`, 'FEE0226', 'Personal Application for grant of Probate',
       emailAddress, '', 'SendRefund', `£${serviceRequest1remissionAmount}`);
     InitiateRefunds.verifyCheckYourAnswersPageForAddRemission(checkYourAnswersData, false, false);
     I.wait(CCPBATConstants.fiveSecondWaitTime);
@@ -108,7 +108,7 @@ Scenario('Partial Remission Refunds Against Fully Paid Amounts for Multiple Serv
     I.clearCookie();
     I.wait(CCPBATConstants.fiveSecondWaitTime);
 
-    // 2nd service request Remission refund - 545.00 - 445.00
+    // 2nd service request Remission refund - 526.00 - 246.00
     await I.login(testConfig.TestRefundsRequestorUserName, testConfig.TestRefundsRequestorPassword);
     await miscUtils.multipleSearch(CaseSearch, I, ccdCaseNumber);
     I.wait(CCPBATConstants.fiveSecondWaitTime);
@@ -123,7 +123,7 @@ Scenario('Partial Remission Refunds Against Fully Paid Amounts for Multiple Serv
     I.wait(CCPBATConstants.fiveSecondWaitTime);
     InitiateRefunds.verifyProcessRemissionAmountPage(ccdCaseNumber, serviceRequest2remissionAmount);
     I.wait(CCPBATConstants.fiveSecondWaitTime);
-    const checkYourAnswersData2 = assertionData.checkYourAnswers(paymentRCRef2, serviceRequest2hwfReference, `£${serviceRequest2remissionAmount}`, `£${serviceRequest2feeAmount}`, `£${serviceRequest2feeAmount}`, 'FEE0441', 'FEE0441 - Hearing fee: Fast track case',
+    const checkYourAnswersData2 = assertionData.checkYourAnswers(paymentRCRef2, serviceRequest2hwfReference, `£${serviceRequest2remissionAmount}`, `£${serviceRequest2feeAmount}`, `£${serviceRequest2feeAmount}`, 'FEE0219', 'Application for a grant of probate (Estate over 5000 GBP)',
       emailAddress, '', 'SendRefund', `£${serviceRequest2remissionAmount}`);
     InitiateRefunds.verifyCheckYourAnswersPageForAddRemission(checkYourAnswersData2, false, false);
     I.wait(CCPBATConstants.fiveSecondWaitTime);
@@ -181,14 +181,14 @@ Scenario('Full Remission Refunds Against Fully Paid Amount for a Single Service 
 
     const totalAmount = '489.00';
 
-    const feeCode1 = 'FEE0205';
+    const feeCode1 = 'FEE0226';
     const feeAmount1 = '80.00';
     const calculatedAmount1 = '80.00';
     const remissionAmount1= '80.00'; // remission amount against the 1st fee
     const refundAmount1= '80.00'; // refund amount against the 1st remission
     const hwfReference1= 'HWF-A1B-23C'; // HWF reference for the 1st fee
 
-    const feeCode2 = 'FEE0450';
+    const feeCode2 = 'FEE0219';
     const feeAmount2 = '377.00';
     const calculatedAmount2 = '377.00';
     const remissionAmount2= '377.00'; // remission amount against the 2nd fee
@@ -208,16 +208,16 @@ Scenario('Full Remission Refunds Against Fully Paid Amount for a Single Service 
         code: feeCode1,
         fee_amount: feeAmount1,
         description:
-          "Civil Court fees - Money Claims - Claim Amount - 1000.01 up to 1500 GBP",
-        version: "6",
+          "Personal Application for grant of Probate",
+        version: "4",
         volume: 1,
       },
       {
         calculated_amount: calculatedAmount2,
         code: feeCode2,
         fee_amount: feeAmount2,
-        description: "Any other remedy (County Court)",
-        version: "5",
+        description: "Application for a grant of probate (Estate over 5000 GBP)",
+        version: "8",
         volume: 1,
       },
       {
@@ -250,7 +250,7 @@ Scenario('Full Remission Refunds Against Fully Paid Amount for a Single Service 
     I.click(`//table/tbody/tr[2]/td[contains(text(), '${feeCode1}')]//ancestor::table//parent::div/button`);
     InitiateRefunds.verifyProcessRemissionHWFCodePage(ccdCaseNumber, hwfReference1);
     InitiateRefunds.verifyProcessRemissionAmountPage(ccdCaseNumber, remissionAmount1);
-    const checkYourAnswersData1 = assertionData.checkYourAnswers(paymentRcReference, hwfReference1, `£${refundAmount1}`, totalAmount, `£${feeAmount1}`, `${feeCode1}`, 'FEE0205 - Civil Court fees - Money Claims - Claim Amount - 1000.01 up to 1500 GBP',
+    const checkYourAnswersData1 = assertionData.checkYourAnswers(paymentRcReference, hwfReference1, `£${refundAmount1}`, totalAmount, `£${feeAmount1}`, `${feeCode1}`, 'FEE0226 - Personal Application for grant of Probate',
       emailAddress, '', 'SendRefund', `£${remissionAmount1}`);
     InitiateRefunds.verifyCheckYourAnswersPageForAddRemission(checkYourAnswersData1, false, false);
     InitiateRefunds.verifyRemissionSubmittedPage(true, remissionAmount1);
@@ -276,7 +276,7 @@ Scenario('Full Remission Refunds Against Fully Paid Amount for a Single Service 
     I.click(`//table/tbody/tr[2]/td[contains(text(), '${feeCode2}')]//ancestor::table//parent::div/button`);
     InitiateRefunds.verifyProcessRemissionHWFCodePage(ccdCaseNumber, hwfReference2);
     InitiateRefunds.verifyProcessRemissionAmountPage(ccdCaseNumber, remissionAmount2);
-    const checkYourAnswersData2 = assertionData.checkYourAnswers(paymentRcReference, hwfReference2, `£${refundAmount2}`, totalAmount, `£${feeAmount2}`, `${feeCode2}`, 'FEE0450 - Any other remedy (County Court)',
+    const checkYourAnswersData2 = assertionData.checkYourAnswers(paymentRcReference, hwfReference2, `£${refundAmount2}`, totalAmount, `£${feeAmount2}`, `${feeCode2}`, 'FEE0219 - Application for a grant of probate (Estate over 5000 GBP)',
       emailAddress, '', 'SendRefund', `£${remissionAmount2}`);
     InitiateRefunds.verifyCheckYourAnswersPageForAddRemission(checkYourAnswersData2, false, false);
     InitiateRefunds.verifyRemissionSubmittedPage(true, remissionAmount2);
