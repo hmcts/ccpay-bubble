@@ -602,7 +602,7 @@ async function rollbackPaymentDateByCCDCaseNumber(ccdCaseNumber) {
 }
 
 async function getPBAPaymentByCCDCaseNumber(idamToken, serviceToken, ccdCaseNumber) {
-  const getPaymentByCCDNumberEndPoint = `/reconciliation-payments?ccd_case_number=${ccdCaseNumber}`;
+  const getPaymentByCCDNumberEndPoint = `/payments?ccd_case_number=${ccdCaseNumber}`;
   const url = paymentBaseUrl + getPaymentByCCDNumberEndPoint;
   const headers = {
     ServiceAuthorization: `Bearer ${serviceToken}`,
