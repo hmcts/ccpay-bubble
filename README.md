@@ -46,7 +46,7 @@ The application and both bundled libraries use Angular 22. The bundled libraries
 
 The translation package is pinned to the Angular 22 prerelease `rpx-xui-translation@1.2.20-angular-22-upgrade`.
 
-The payment component is pinned to the Angular 22 prerelease `@hmcts/ccpay-web-component@6.6.2-cme-1202-angular-22`.
+The payment component is pinned to the Angular 22 prerelease `@hmcts/ccpay-web-component@6.6.2-cme-1202-angular-22.1`.
 
 ## View payment - Web Component
 
