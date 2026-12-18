@@ -1,14 +1,14 @@
 # PayBubble Web
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.
+This project uses Angular 22.2, TypeScript 6.0 and RxJS 7.8.
 
 Please note this project uses yarn
 
 ## Installation
 
-Requires Node.js 22.23.4 (see `.nvmrc`).
+Supported Node.js versions are `^22.23.4 || ^24.15.0`. The `.nvmrc` file pins Node.js 22.23.4 for local development.
 
-to install all the libraries into the node module run `yarn install` on the terminal
+Run `nvm use`, then `yarn install --immutable` to install dependencies from the lockfile.
 
 ## Build
 
@@ -35,6 +35,16 @@ Run `ng generate component component-name` to generate a new component. You can 
 ## Running unit tests
 
 Run `yarn test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+
+To run only the Angular suites, use `yarn test:angular`. Chrome must be installed. The test environment explicitly uses the same Zone.js change detection as the application.
+
+## Angular 22 dependency compatibility
+
+The application and both bundled libraries use Angular 22. The bundled libraries' production packages use partial compilation.
+
+The translation package is pinned to the Angular 22 prerelease `rpx-xui-translation@1.2.20-angular-22-upgrade`.
+
+The payment component is pinned to the Angular 22 prerelease `@hmcts/ccpay-web-component@6.6.2-cme-1202-angular-22.1`.
 
 ## View payment - Web Component
 
