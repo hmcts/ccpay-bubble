@@ -6,11 +6,9 @@ Please note this project uses yarn
 
 ## Installation
 
-Requires Node.js 22.23.4 (see `.nvmrc`).
+Supported Node.js versions are `^22.23.4 || ^24.15.0`. The `.nvmrc` file pins Node.js 22.23.4 for local development.
 
 Run `nvm use`, then `yarn install --immutable` to install dependencies from the lockfile.
-
-Supported Node.js versions match Angular 22: `^22.22.3 || ^24.15.0 || >=26.0.0`.
 
 ## Build
 
