@@ -98,20 +98,21 @@ module.exports = {
     I.click('//button[@id=\'submit-card-details\']');
   },
 
-  verifyServiceRequestTabPage(paymentStatus, serviceRequestReference, feeDescription, feeAmount, financeManagerFlag) {
+  verifyServiceRequestTabPage(paymentStatus, serviceRequestReference, feeAmount, isPayNowButtonExpected) {
     I.waitForText('Request reference', CCPBATConstants.tenSecondWaitTime);
     I.see('Status');
     I.see('Amount');
     I.see('Party');
     I.see('Request reference');
     I.see('Review');
-    if (financeManagerFlag === false) {
+    if (isPayNowButtonExpected === false) {
       I.dontSee('Pay now');
     } else {
       I.see('Pay now');
     }
     I.see(`${paymentStatus}`);
-    I.see(`${feeAmount}`);
+    I.see(`£${feeAmount}`);
+    I.see('Party 1');
     I.see(`${serviceRequestReference}`);
   },
 
@@ -156,6 +157,77 @@ module.exports = {
     I.see(`Total fees: ${feeAmount}`);
   },
 
+  verifyServiceRequestNotPaidDetails(serviceRequestStatus, serviceRequestReference, feeDescription, feeAmount) {
+    I.waitForText('Service request', CCPBATConstants.tenSecondWaitTime);
+    I.see('Service request');
+    I.see('Service request reference');
+    I.see(`${serviceRequestReference}`);
+    I.see('Status');
+    I.see(`${serviceRequestStatus}`);
+    I.see('Date created');
+    const date = new Intl.DateTimeFormat('en-GB', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    }).format(new Date());
+    I.see(`${date}`);
+    I.see('Party');
+    I.see('Party 1');
+    I.see('CCD event');
+    I.see('Action 1');
+    I.see('Fee');
+    I.see(feeDescription);
+    I.see('Amount');
+    I.see(`1 X £${feeAmount}`);
+    I.see('Total');
+    I.see(`Total fees: £${feeAmount}`);
+    I.see('Help with fees or remission code');
+    I.see('Reference');
+    I.see('Fee');
+    I.see('Remission Amount');
+    I.see('No help with fees or remissions.');
+    I.see('Total reductions: £0.00');
+    I.see(`Total fees to pay: £${feeAmount}`);
+    I.see(`Total fees left to pay: £${feeAmount}`);
+  },
+
+  verifyServiceRequestCancellationDetails(serviceRequestStatus, serviceRequestReference, cancellationReason, feeDescription, feeAmount) {
+    I.waitForText('Service request', CCPBATConstants.tenSecondWaitTime);
+    I.see('Service request');
+    I.see('Service request reference');
+    I.see(`${serviceRequestReference}`);
+    I.see('Status');
+    I.see(`${serviceRequestStatus}`);
+    I.see('Cancellation Reason');
+    I.see(`${cancellationReason}`);
+    I.see('Cancellation Date');
+    I.see('Date created');
+    const date = new Intl.DateTimeFormat('en-GB', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    }).format(new Date());
+    I.see(`${date}`);
+    I.see('Party');
+    I.see('Party 1');
+    I.see('CCD event');
+    I.see('Action 1');
+    I.see('Fee');
+    I.see(feeDescription);
+    I.see('Amount');
+    I.see(`1 X £${feeAmount}`);
+    I.see('Total');
+    I.see(`Total fees: £${feeAmount}`);
+    I.see('Help with fees or remission code');
+    I.see('Reference');
+    I.see('Fee');
+    I.see('Remission Amount');
+    I.see('No help with fees or remissions.');
+    I.see('Total reductions: £0.00');
+    I.see(`Total fees to pay: £${feeAmount}`);
+    I.see('Total fees left to pay: £0.00');
+  },
+
   verifyNoPBAFoundPage() {
     I.waitForText('Pay by credit or debit card', CCPBATConstants.tenSecondWaitTime);
     // I.see('You don'/'t have a registered PBA.');
@@ -179,19 +251,15 @@ module.exports = {
 
   verifyPayFeePage(feeAmount, accountNumber, reference) {
     I.waitForText('Pay fee using Payment by Account (PBA)', CCPBATConstants.tenSecondWaitTime);
-    I.see('Pay fee using Payment by Account (PBA)');
     I.see('Amount to pay');
-    I.see(`${feeAmount}`);
+    I.see(`£${feeAmount}`);
+    I.click('//label[contains(text(),\'Pay fee using Payment by Account (PBA)\')]');
     I.see('Select a PBA');
     I.selectOption(this.locators.pba_account_number_select, `${accountNumber}`);
-    I.wait(CCPBATConstants.twoSecondWaitTime);
     I.see('Enter a reference for your PBA account statements');
     I.see('This should be your own unique reference to identify the case. It will appear on your statements.');
     I.fillField(this.locators.pba_reference_text_field, `${reference}`);
-    I.wait(CCPBATConstants.twoSecondWaitTime);
-    I.click('//label[contains(text(),\'Enter a reference for your PBA account statements\')]');
-    I.wait(CCPBATConstants.oneSecondWaitTime);
-    I.click('Continue');
+    I.click('Confirm payment');
   },
 
   verifyConfirmedBanner(bannerValue) {
@@ -199,7 +267,7 @@ module.exports = {
     I.see(`${bannerValue}`);
     I.see('Your payment reference is');
     I.see('RC-');
-    I.click('View service request');
+    I.click('View service requests');
   },
 
   verifyWTPGeneralPBAErrorPage(payByCardFlag) {

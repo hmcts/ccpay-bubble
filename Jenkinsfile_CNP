@@ -21,6 +21,8 @@ def secrets = [
       secret('probate-caseworker-password', 'PROBATE_CASE_WORKER_PASSWORD'),
       secret('divorce-caseworker-username', 'DIVORCE_CASE_WORKER_USER_NAME'),
       secret('divorce-caseworker-password', 'DIVORCE_CASE_WORKER_PASSWORD'),
+      secret('prl-caseworker-username', 'PRL_CASE_WORKER_USER_NAME'),
+      secret('prl-caseworker-password', 'PRL_CASE_WORKER_PASSWORD'),
       secret('refunds-requestor-caseworker-username', 'REFUNDS_REQUESTOR_USER_NAME'),
       secret('refunds-requestor-caseworker-password', 'REFUNDS_REQUESTOR_PASSWORD'),
       secret('refunds-approver-caseworker-username', 'REFUNDS_APPROVER_USER_NAME'),
