@@ -42,6 +42,7 @@ export class CookiePolicyComponent implements OnInit {
         {name: '__auth-token',
         cat: this.SECURITY,
         purpose: 'Information about your current system authorisations', expires: 'When you close your browser'},
+        {name: '__id-token', cat: this.SECURITY, purpose: 'Provides your IDAM identity token when you sign out', expires: 'When you close your browser'},
         {name: 'XSRF-TOKEN',
         cat: this.SECURITY,
         purpose: 'Used to protect your session against cross site scripting attacks', expires: 'When you close your browser'},
