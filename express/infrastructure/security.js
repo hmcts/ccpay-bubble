@@ -13,6 +13,7 @@ const errorFactory = ApiErrorFactory('security.js');
 
 const constants = Object.freeze({
   SECURITY_COOKIE: '__auth-token',
+  ID_TOKEN_COOKIE: '__id-token',
   REDIRECT_COOKIE: '__redirect',
   USER_COOKIE: '__user-info',
   CSRF_TOKEN: '_csrf',
@@ -20,6 +21,7 @@ const constants = Object.freeze({
 });
 
 const ACCESS_TOKEN_OAUTH2 = 'access_token';
+const ID_TOKEN_OAUTH2 = 'id_token';
 
 function Security(options) {
   this.opts = options || {};
@@ -138,9 +140,8 @@ function getUserDetailsWithRetry(self, securityCookie, retries = USER_DETAILS_RE
   });
 }
 
-function storeCookie(req, res, token) {
-  req.authToken = token;
-  res.cookie(constants.SECURITY_COOKIE, req.authToken, { secure: true, httpOnly: true });
+function storeCookie(res, token, cookieName) {
+  res.cookie(cookieName, token, { secure: true, httpOnly: true });
 }
 
 function handleCookie(req) {
@@ -183,6 +184,7 @@ Security.prototype.logout = function logout() {
     }
 
     res.clearCookie(constants.SECURITY_COOKIE);
+    res.clearCookie(constants.ID_TOKEN_COOKIE);
     res.clearCookie(constants.REDIRECT_COOKIE);
     res.clearCookie(constants.USER_COOKIE);
     res.clearCookie(constants.PCIPAL_SECURITY_INFO);
@@ -201,6 +203,7 @@ Security.prototype.logout = function logout() {
         postLogoutRedirectUri = `http://${req.get('host')}/`;
       }
       logoutUrl.query.post_logout_redirect_uri = postLogoutRedirectUri;
+      logoutUrl.query.id_token_hint = req.cookies[constants.ID_TOKEN_COOKIE];
 
       return res.redirect(logoutUrl.format());
     };
@@ -349,6 +352,7 @@ Security.prototype.OAuth2CallbackEndpoint = function OAuth2CallbackEndpoint() {
     /* We clear any potential existing sessions first, as we want to start over even if we deny access */
     res.clearCookie(constants.SECURITY_COOKIE);
     res.clearCookie(constants.USER_COOKIE);
+    res.clearCookie(constants.ID_TOKEN_COOKIE);
 
     /* We check that our stored state matches the requested one */
     const redirectInfo = getRedirectCookie(req);
@@ -374,8 +378,15 @@ Security.prototype.OAuth2CallbackEndpoint = function OAuth2CallbackEndpoint() {
         return next(errorFactory.createUnatohorizedError(err, 'getTokenFromCode call failed'));
       }
 
-      /* We store it in a session cookie */
-      storeCookie(req, res, response.body[ACCESS_TOKEN_OAUTH2]);
+      /* We store them in session cookies */
+      const accessToken = response.body[ACCESS_TOKEN_OAUTH2];
+      const idToken = response.body[ID_TOKEN_OAUTH2];
+
+      storeCookie(res, accessToken, constants.SECURITY_COOKIE);
+      if (idToken) {
+        storeCookie(res, idToken, constants.ID_TOKEN_COOKIE);
+      }
+      req.authToken = accessToken;
 
       /* We delete redirect cookie */
       res.clearCookie(constants.REDIRECT_COOKIE);

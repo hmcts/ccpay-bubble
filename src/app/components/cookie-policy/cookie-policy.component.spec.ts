@@ -47,7 +47,7 @@ describe('CookiePolicyComponentTest', () => {
     expect(fixture).not.toBeNull();
   });
   it('should include 4 security cookies', () => {
-    expect(component.countCookies(component.SECURITY)).toBe(4);
+    expect(component.countCookies(component.SECURITY)).toBe(5);
   });
   it ('should return the __user-info cookie as an identity cookie', () => {
     const cookieName = component.cookiesByCat(component.IDENTIFY)[0].name;

@@ -70,6 +70,7 @@ export class CookieDetailsComponent {
         {name: 'ARRAfinnity', cat: this.SECURE, purpose: 'Protects your session from tampering', expires: 'When session ends'},
         {name: '_csrf', cat: this.SECURE, purpose: 'Helps protect against forgery', expires: 'When session ends'},
         {name: '__auth-token', cat: this.AUTHTOKEN, purpose: 'Identifies you to the service', expires: 'When you close your browser'},
+        {name: '__id-token', cat: this.AUTHTOKEN, purpose: 'Provides your IDAM identity token when you sign out', expires: 'When you close your browser'},
         {name: 'TS01842b02', cat: this.SECURE1,
         purpose: 'Protects your session from tampering', expires: 'When you close your browser'},
         {name: '__state', cat: this.SECURE1,
