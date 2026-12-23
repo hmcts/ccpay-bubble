@@ -275,7 +275,7 @@
     "diff": "^8.0.3",
     "@tootallnate/once": "^3.0.1",
     "ip-address": "10.7.4",
-    "hono": "4.13.23",
+    "hono": "4.13.26",
     "@hono/node-server": "2.1.11",
     "@xmldom/xmldom": "0.9.12",
     "engine.io": "6.6.13",
