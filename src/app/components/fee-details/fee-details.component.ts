@@ -1,7 +1,7 @@
 import {IVersion} from './../../../../projects/fee-register-search/src/lib/interfaces/IVersion';
 import {Component, EventEmitter, Input, OnChanges, OnInit, Output} from '@angular/core';
 import {IFee} from '../../../../projects/fee-register-search/src/lib/interfaces';
-import {FormBuilder, FormControl, FormGroup} from '@angular/forms';
+import {AbstractControl, FormBuilder, FormControl, FormGroup, ValidationErrors, Validators} from '@angular/forms';
 
 @Component({
   selector: 'app-fee-details',
@@ -18,6 +18,7 @@ export class FeeDetailsComponent implements OnInit, OnChanges {
   @Output() restartSearchEvent: EventEmitter<IFee> = new EventEmitter();
 
   feeDetailFormGroup: FormGroup;
+  showValidationErrorSummary = false;
 
   feeVolumeControl: FormControl;
   feeAmountFormControl: FormControl;
@@ -30,10 +31,14 @@ export class FeeDetailsComponent implements OnInit, OnChanges {
 
   ngOnChanges() {
     this.validOldVersionArray = this.validOldFeesVersions(this.fee);
+    this.feeDetailFormGroup?.get('feeOrVolumeControl')?.updateValueAndValidity({ emitEvent: false });
   }
   ngOnInit() {
     this.feeDetailFormGroup = this.formBuilder.group({
-      feeOrVolumeControl: new FormControl({ value: 1, disabled: false }),
+      feeOrVolumeControl: new FormControl(
+        { value: 1, disabled: false },
+        [this.validateFeeOrVolumeControl.bind(this)]
+      ),
       feeAmountFormControl: new FormControl({ value: '0', disabled: false })
     });
   }
@@ -43,6 +48,14 @@ export class FeeDetailsComponent implements OnInit, OnChanges {
   }
 
   submitVolume() {
+    const feeOrVolumeControl = this.feeDetailFormGroup.get('feeOrVolumeControl');
+    if (this.hasCopyCountInput() && feeOrVolumeControl.invalid) {
+      this.showValidationErrorSummary = true;
+      feeOrVolumeControl.markAsTouched();
+      return;
+    }
+    this.showValidationErrorSummary = false;
+
     if (this.fee.current_version !== undefined && this.fee.current_version.flat_amount !== undefined && this.fee.fee_type === 'banded') {
       this.fee.current_version.flat_amount.amount = this.feeDetailFormGroup.get('feeAmountFormControl').value;
 
@@ -61,6 +74,20 @@ export class FeeDetailsComponent implements OnInit, OnChanges {
       volumeAmount: this.feeDetailFormGroup.get('feeOrVolumeControl').value, selectedVersionEmit: this.selectedFeeVersion,
       isDiscontinuedFeeAvailable: this.getDiscontinuedFeeAvailable()
     });
+  }
+
+  hasCopyCountInput(): boolean {
+    const currentVersion = this.fee.current_version;
+    return (!currentVersion && this.validOldVersionArray.length === 1)
+      || !!(currentVersion && (currentVersion.volume_amount || (currentVersion.flat_amount && this.fee.fee_type === 'banded')));
+  }
+
+  private validateFeeOrVolumeControl(control: AbstractControl): ValidationErrors | null {
+    if (!this.hasCopyCountInput()) {
+      return null;
+    }
+
+    return Validators.required(control) ?? Validators.min(1)(control);
   }
 
   getDiscontinuedFeeAvailable(): boolean {

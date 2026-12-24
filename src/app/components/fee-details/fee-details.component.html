@@ -1,8 +1,24 @@
+<div class="govuk-error-summary" *ngIf="showValidationErrorSummary && hasCopyCountInput() && feeDetailFormGroup.get('feeOrVolumeControl').invalid"
+  aria-labelledby="error-summary-title" role="alert" tabindex="-1" data-module="govuk-error-summary">
+  <h2 class="govuk-error-summary__title" id="error-summary-title">There is a problem</h2>
+  <div class="govuk-error-summary__body">
+    <ul class="govuk-list govuk-error-summary__list">
+      <li>Enter at least 1 copy.</li>
+    </ul>
+  </div>
+</div>
+
+<ng-template #copyCountError>
+  <span *ngIf="showValidationErrorSummary && feeDetailFormGroup.get('feeOrVolumeControl').invalid" id="volumeAmount-error" class="error-message">
+    Enter at least 1 copy.
+  </span>
+</ng-template>
+
 <div *ngIf="validOldVersionArray.length === 0 ">
   <legend>
     <h1 class="heading-xlarge">Fee details</h1>
   </legend>
-  
+
   <input #myInput type='hidden' class='iFrameDrivenImageValue' value='FEEDETAILS'>
   <table aria-describedby="Fee details" *ngIf="fee && fee.current_version" class="table" style="margin-bottom: 20px">
     <tbody>
@@ -48,7 +64,8 @@
   <label *ngIf="validOldVersionArray.length === 1 && !fee.current_version" class="heading-small" for="volumeAmount">
     How many copies do you want?
   </label>
-  <input formControlName="feeOrVolumeControl" *ngIf="validOldVersionArray.length === 1 && !fee.current_version" class="form-control short-input volume-amount-control" autocomplete="off" id="volumeAmount" type="number" min="1"/>
+  <ng-container *ngTemplateOutlet="copyCountError"></ng-container>
+  <input formControlName="feeOrVolumeControl" *ngIf="validOldVersionArray.length === 1 && !fee.current_version" class="form-control short-input volume-amount-control" autocomplete="off" id="volumeAmount" type="number" min="1" required [attr.aria-describedby]="showValidationErrorSummary && feeDetailFormGroup.get('feeOrVolumeControl').invalid ? 'volumeAmount-error' : null" [attr.aria-invalid]="showValidationErrorSummary && feeDetailFormGroup.get('feeOrVolumeControl').invalid ? 'true' : null"/>
 
 </main>
 </div>
@@ -158,7 +175,8 @@
   <label *ngIf="fee.current_version['volume_amount']" class="heading-small" for="volumeAmount">
     How many copies do you want?
   </label>
-  <input formControlName="feeOrVolumeControl" *ngIf="fee.current_version['volume_amount']" class="form-control short-input volume-amount-control" autocomplete="off" id="volumeAmount" type="number" min="1"/>
+  <ng-container *ngIf="fee.current_version['volume_amount']" [ngTemplateOutlet]="copyCountError"></ng-container>
+  <input formControlName="feeOrVolumeControl" *ngIf="fee.current_version['volume_amount']" class="form-control short-input volume-amount-control" autocomplete="off" id="volumeAmount" type="number" min="1" required [attr.aria-describedby]="showValidationErrorSummary && feeDetailFormGroup.get('feeOrVolumeControl').invalid ? 'volumeAmount-error' : null" [attr.aria-invalid]="showValidationErrorSummary && feeDetailFormGroup.get('feeOrVolumeControl').invalid ? 'true' : null"/>
   <!--Following is the section for fee_type='flat' and amont_type='banded'-->
   <label *ngIf="fee.current_version['flat_amount'] && fee.fee_type == 'banded'" class="heading-small" for="volumeAmount">
     <span class="form-hint">If the document has more than 10 pages, you must also choose a fee for the additional pages.</span>
@@ -186,7 +204,8 @@
     <p>
       How many copies of the document are required?
   </label>
-  <input formControlName="feeOrVolumeControl" *ngIf="fee.current_version['flat_amount'] && fee.fee_type == 'banded'" class="form-control short-input volume-amount-control" autocomplete="off" id="volumeAmount" type="number" min="1"/>
+  <ng-container *ngIf="fee.current_version['flat_amount'] && fee.fee_type == 'banded'" [ngTemplateOutlet]="copyCountError"></ng-container>
+  <input formControlName="feeOrVolumeControl" *ngIf="fee.current_version['flat_amount'] && fee.fee_type == 'banded'" class="form-control short-input volume-amount-control" autocomplete="off" id="volumeAmount" type="number" min="1" required [attr.aria-describedby]="showValidationErrorSummary && feeDetailFormGroup.get('feeOrVolumeControl').invalid ? 'volumeAmount-error' : null" [attr.aria-invalid]="showValidationErrorSummary && feeDetailFormGroup.get('feeOrVolumeControl').invalid ? 'true' : null"/>
   <p>
   <p>
     <label *ngIf="fee.current_version['flat_amount'] && fee.fee_type == 'banded'" class="heading-small" for="calculatedAmount">
