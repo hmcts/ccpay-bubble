@@ -82,6 +82,79 @@ describe('FeeDetailsComponent', () => {
     expect(component.submitFeeVolumeEvent.emit).toHaveBeenCalledWith(expected);
   });
 
+  it('Should not submit a single historical fee with a blank or zero copy count', () => {
+    component.fee.current_version = undefined;
+    component.validOldVersionArray = [testFeeVersions];
+    const volumeControl = component.feeDetailFormGroup.get('feeOrVolumeControl');
+    spyOn(component.submitFeeVolumeEvent, 'emit');
+
+    [null, 0].forEach(value => {
+      volumeControl.setValue(value);
+      component.submitVolume();
+      expect(volumeControl.invalid).toBe(true);
+      expect(component.showValidationErrorSummary).toBe(true);
+    });
+
+    expect(component.submitFeeVolumeEvent.emit).not.toHaveBeenCalled();
+  });
+
+  [
+    { name: 'current volume fee', feeType: 'fixed', currentVersion: { volume_amount: { amount: 10 } }, hasHistory: false },
+    { name: 'current banded fee', feeType: 'banded', currentVersion: { flat_amount: { amount: 10 } }, hasHistory: false },
+    { name: 'current fee with historical versions', feeType: 'fixed', currentVersion: { volume_amount: { amount: 10 } }, hasHistory: true },
+    { name: 'single retired fee', feeType: 'fixed', currentVersion: undefined, hasHistory: true }
+  ].forEach(scenario => {
+    it(`validates the copy count on submit for a ${scenario.name}`, () => {
+      component.fee.fee_type = scenario.feeType;
+      component.fee.current_version = scenario.currentVersion;
+      component.fee.discontinued_list = [{ description: 'Retired fee', valid_to: '2026-01-01' }];
+      component.validOldVersionArray = scenario.hasHistory ? [testFeeVersions] : [];
+      if (scenario.currentVersion && scenario.hasHistory) {
+        component.getSelectedFeesVersion(testFeeVersions);
+      }
+      fixture.detectChanges();
+
+      const input: HTMLInputElement = fixture.nativeElement.querySelector('#volumeAmount');
+      const button: HTMLButtonElement = fixture.nativeElement.querySelector('button[type="submit"]');
+      const emit = spyOn(component.submitFeeVolumeEvent, 'emit');
+      expect(input).not.toBeNull();
+      expect(button.disabled).toBe(false);
+
+      ['', '0', '-1'].forEach(value => {
+        input.value = value;
+        input.dispatchEvent(new Event('input'));
+        fixture.detectChanges();
+        button.click();
+        fixture.detectChanges();
+
+        expect(emit).not.toHaveBeenCalled();
+        expect(fixture.nativeElement.querySelector('.govuk-error-summary').textContent).toContain('Enter at least 1 copy');
+        expect(fixture.nativeElement.querySelector('#volumeAmount-error').textContent).toContain('Enter at least 1 copy');
+        expect(input.getAttribute('aria-invalid')).toBe('true');
+      });
+
+      input.value = '2';
+      input.dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('.govuk-error-summary')).toBeNull();
+      button.click();
+      expect(emit).toHaveBeenCalledWith(jasmine.objectContaining({ volumeAmount: 2 }));
+    });
+  });
+
+  it('continues to accept a calculated fee below one pound', () => {
+    component.fee.fee_type = 'rateable';
+    fixture.detectChanges();
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('#calculateRateableFee');
+    input.value = '0.01';
+    input.dispatchEvent(new Event('input'));
+    spyOn(component.submitFeeVolumeEvent, 'emit');
+
+    fixture.nativeElement.querySelector('button[type="submit"]').click();
+
+    expect(component.submitFeeVolumeEvent.emit).toHaveBeenCalledWith(jasmine.objectContaining({ volumeAmount: 0.01 }));
+  });
+
   it('Should submit fee volume with feeversion', () => {
     spyOn(component.submitFeeVolumeEvent, 'emit');
     const expected = Object({
