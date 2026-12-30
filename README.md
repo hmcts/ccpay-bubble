@@ -4,6 +4,8 @@ This project was generated with [Angular CLI](https://github.com/angular/angular
 
 Please note this project uses yarn
 
+DELKETE !!!
+
 ## Installation
 
 Requires Node.js 22.23.4 (see `.nvmrc`).
